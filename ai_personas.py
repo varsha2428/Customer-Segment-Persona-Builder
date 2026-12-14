@@ -1,75 +1,87 @@
-import streamlit as st
 import pandas as pd
 import json
 from pathlib import Path
 
-st.set_page_config(
-    page_title="Customer Persona Dashboard",
-    page_icon="📊",
-    layout="wide"
-)
-
-st.title("📊 Customer Segmentation & AI Persona Dashboard")
-st.write("Analyze customers and explore their AI-generated personas.")
-
 DATA_FOLDER = Path("data")
+SUMMARY_FILE = DATA_FOLDER / "segment_summary.csv"
+OUTPUT_FILE = DATA_FOLDER / "persona_results.json"
 
-# Load customer segments
-segment_file = DATA_FOLDER / "segment_summary.csv"
-persona_file = DATA_FOLDER / "persona_results.json"
+PERSONAS = {
+    "Champions": {
+        "description": "High-value customers who purchase frequently.",
+        "marketing_strategy": "Reward loyalty and offer premium products.",
+        "campaign_offers": [
+            "Exclusive 20% loyalty discount",
+            "Early access to new products"
+        ],
+        "promotional_sms": "Thank you for being a valued customer! Enjoy 20% off your next order."
+    },
 
-if not segment_file.exists():
-    st.error("segment_summary.csv not found!")
-    st.stop()
+    "Loyal": {
+        "description": "Regular customers with consistent purchasing habits.",
+        "marketing_strategy": "Provide loyalty rewards and exclusive offers.",
+        "campaign_offers": [
+            "Get 10% off your next purchase",
+            "Free delivery on your next order"
+        ],
+        "promotional_sms": "We appreciate your loyalty! Enjoy 10% off your next purchase."
+    },
 
-if not persona_file.exists():
-    st.error("persona_results.json not found!")
-    st.stop()
+    "At Risk": {
+        "description": "Customers who may be losing interest.",
+        "marketing_strategy": "Send personalized offers and re-engagement campaigns.",
+        "campaign_offers": [
+            "Special 15% comeback discount",
+            "Limited-time free delivery"
+        ],
+        "promotional_sms": "We miss you! Come back today and enjoy 15% off your next order."
+    },
 
-df = pd.read_csv(segment_file)
+    "Lost": {
+        "description": "Inactive customers who have stopped purchasing.",
+        "marketing_strategy": "Use win-back campaigns and special discounts.",
+        "campaign_offers": [
+            "Welcome-back 20% discount",
+            "Special return customer offer"
+        ],
+        "promotional_sms": "It's been a while! Return today and enjoy a special 20% discount."
+    }
+}
 
-with open(persona_file, "r", encoding="utf-8") as file:
-    personas = json.load(file)
 
-# Metrics
-col1, col2, col3 = st.columns(3)
+def generate_personas():
 
-col1.metric("Total Customers", int(df["Customer_Count"].sum()))
-col2.metric("Customer Segments", len(df))
-col3.metric("Total Revenue", f"₹{df['Total_Revenue'].sum():,.0f}")
+    if not SUMMARY_FILE.exists():
+        raise FileNotFoundError(f"File not found: {SUMMARY_FILE}")
 
-st.divider()
+    df = pd.read_csv(SUMMARY_FILE)
 
-# Segment summary
-st.subheader("Customer Segment Analysis")
-st.dataframe(df, use_container_width=True)
+    results = []
 
-# Charts
-st.subheader("Customer Distribution")
+    for _, row in df.iterrows():
 
-st.bar_chart(
-    df.set_index("Segment")["Customer_Count"]
-)
+        segment = str(row["Segment"])
 
-st.subheader("Revenue by Segment")
+        if segment not in PERSONAS:
+            continue
 
-st.bar_chart(
-    df.set_index("Segment")["Total_Revenue"]
-)
+        persona = PERSONAS[segment].copy()
 
-# AI Personas
-st.divider()
-st.header("🤖 AI Customer Personas")
+        persona["segment"] = segment
+        persona["persona_name"] = segment
+        persona["customer_count"] = int(row["Customer_Count"])
+        persona["total_revenue"] = float(row["Total_Revenue"])
 
-for persona in personas:
-    with st.expander(str(persona.get("segment", "Customer Persona"))):
-        st.write("**Description:**")
-        st.write(persona.get("description", "Not available"))
+        results.append(persona)
 
-        st.write("**Marketing Strategy:**")
-        st.write(persona.get("marketing_strategy", "Not available"))
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-        st.write("**Customer Count:**")
-        st.write(persona.get("customer_count", "Not available"))
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        json.dump(results, file, indent=4, ensure_ascii=False)
 
-st.success("Dashboard loaded successfully!")
+    print("Personas generated successfully!")
+    print("Total personas generated:", len(results))
+
+
+if __name__ == "__main__":
+    generate_personas()
