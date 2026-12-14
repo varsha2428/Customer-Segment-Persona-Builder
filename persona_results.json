@@ -1,50 +1,54 @@
 [
     {
-        "persona_name": "At Risk",
+        "segment": "At Risk",
+        "persona_name": "At Risk Customers",
         "customer_count": 52,
-        "average_spend": 31146.04,
         "total_revenue": 1619594.0,
-        "average_orders": 20.21,
-        "average_recency": 408.46,
-        "description": "Customers who may be losing interest.",
+        "description": "Customers who may be losing interest and need special attention.",
         "marketing_strategy": "Send personalized offers and re-engagement campaigns.",
-        "customer_goal": "Find products and services that provide good value.",
-        "recommended_action": "Send personalized offers and re-engagement campaigns."
+        "campaign_offers": [
+            "Special 50% comeback discount",
+            "Limited-time free delivery"
+        ],
+        "promotional_sms": "We miss you! Come back today and enjoy 50% off your next order."
     },
     {
-        "persona_name": "Champions",
+        "segment": "Champions",
+        "persona_name": "Premium Champions",
         "customer_count": 13,
-        "average_spend": 40146.31,
         "total_revenue": 521902.0,
-        "average_orders": 25.69,
-        "average_recency": 90.92,
-        "description": "High-value customers who purchase frequently.",
+        "description": "High-value customers who purchase frequently and show strong loyalty.",
         "marketing_strategy": "Reward loyalty and offer premium products.",
-        "customer_goal": "Find products and services that provide good value.",
-        "recommended_action": "Reward loyalty and offer premium products."
+        "campaign_offers": [
+            "Exclusive 20% loyalty discount",
+            "Early access to new products"
+        ],
+        "promotional_sms": "Thank you for being a valued customer! Enjoy 20% off your next order."
     },
     {
-        "persona_name": "Lost",
+        "segment": "Lost",
+        "persona_name": "Inactive Customers",
         "customer_count": 79,
-        "average_spend": 21950.9,
         "total_revenue": 1734121.0,
-        "average_orders": 7.8,
-        "average_recency": 240.44,
         "description": "Inactive customers who have stopped purchasing.",
         "marketing_strategy": "Use win-back campaigns and special discounts.",
-        "customer_goal": "Find products and services that provide good value.",
-        "recommended_action": "Use win-back campaigns and special discounts."
+        "campaign_offers": [
+            "Welcome-back 20% discount",
+            "Special return customer offer"
+        ],
+        "promotional_sms": "It's been a while! Return today and enjoy a special 20% discount."
     },
     {
-        "persona_name": "Loyal",
+        "segment": "Loyal",
+        "persona_name": "Regular Loyal Customers",
         "customer_count": 56,
-        "average_spend": 25728.82,
         "total_revenue": 1440814.0,
-        "average_orders": 22.11,
-        "average_recency": 128.2,
         "description": "Regular customers with consistent purchasing habits.",
         "marketing_strategy": "Provide loyalty rewards and exclusive offers.",
-        "customer_goal": "Find products and services that provide good value.",
-        "recommended_action": "Provide loyalty rewards and exclusive offers."
+        "campaign_offers": [
+            "Get 10% off your next purchase",
+            "Free delivery on your next order"
+        ],
+        "promotional_sms": "We appreciate your loyalty! Enjoy 10% off your next purchase."
     }
 ]
