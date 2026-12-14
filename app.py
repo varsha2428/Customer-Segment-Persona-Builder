@@ -14,7 +14,7 @@ st.set_page_config(
 st.title("📊 Customer Segmentation & AI Persona Dashboard")
 st.write("Analyze customers and explore their marketing personas.")
 
-DATA_FOLDER = Path("data")
+DATA_FOLDER = Path(".")
 segment_file = DATA_FOLDER / "segment_summary.csv"
 persona_file = DATA_FOLDER / "persona_results.json"
 
